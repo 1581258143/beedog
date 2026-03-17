@@ -1,0 +1,250 @@
+/* Generic components styles (BEM) */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: #fff;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.btn:hover {
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn--primary {
+  background: var(--brand-orange);
+  border-color: var(--brand-orange);
+  color: #fff
+}
+
+.btn--ghost {
+  background: var(--btn-ghost-background);
+  border:1px solid var(--btn-ghost-border);
+  color: var(--btn-ghost-color);
+}
+
+.btn--icon {
+  padding: 8px;
+  width: 36px;
+  height: 36px;
+}
+
+.btn .icon{
+  fill: var(--btn-ghost-color);
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  /* padding: var(--space-4); */
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  border:none;
+  cursor: pointer;
+  transform: translateY(-2px);
+}
+
+.card__img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.card__body {
+  padding: var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.card__title {
+  margin: 0;
+  font-size: var(--text-md);
+}
+
+.card__actions {
+  display: inline-flex;
+  gap: var(--space-2);
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: var(--space-6);
+}
+
+.section-title__heading {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-2xl);
+}
+
+.section-title__subtitle {
+  margin: 0;
+  font-size: 16px;
+  opacity: 0.8;
+}
+
+.social-buttons {
+  display: inline-flex;
+  gap: var(--space-2);
+}
+
+.social-buttons .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Sticker palette */
+.palette {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.palette__filter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.palette__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.palette__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+@media (min-width: 576px) {
+  .palette__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.palette__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--btn-ghost-color);
+  transition: transform .15s ease, background .15s ease;
+}
+
+.palette__item:hover {
+  transform: translateY(-2px);
+  background: var(--card);
+}
+
+.palette__item img {
+  width: 100%;
+  height: 100px;
+  object-fit: contain;
+}
+
+.palette__name {
+  font-size: var(--text-sm);
+  opacity: .85;
+  text-align: center;
+}
+
+/* Toolbar */
+.factory-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.factory-toolbar__group {
+  display: flex;
+  gap: var(--space-2);
+}
+
+
+/* === Meme Factory 布局规整 === */
+.factory__panel {
+  display: grid;
+  grid-template-columns:minmax(0, 1fr) 360px; /* 左主区 + 右贴纸库 */
+  gap: var(--space-6);
+  align-items: start;
+}
+
+@media (max-width: 992px) {
+  .factory__panel {
+    grid-template-columns:1fr;
+  }
+}
+
+/* 左侧主列：上传+画布+工具栏 垂直排布 */
+.factory__left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* 画布容器：强制 1:1，内部放 <canvas> */
+.factory__canvas-wrap {
+  position: relative;
+  aspect-ratio: 1 / 1; /* 关键：视觉上恒定正方形 */
+  width: 100%;
+  box-sizing: border-box;
+  margin: 10px 0;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: #fff;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+/* canvas 拉伸铺满容器，可交互；真正宽高由脚本设置 */
+.factory__canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 工具栏在画布下方一行，自动换行 */
+.factory__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* 右侧贴纸库：滚动区域 */
+.factory__right {
+  max-height: 74vh;
+  overflow: auto;
+}
+
+.section .memes{
+  background: none;
+}
+
+
+.ant-image .ant-image-mask {
+  border-radius: var(--radius-md);
+}

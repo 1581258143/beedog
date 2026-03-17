@@ -1,0 +1,29 @@
+/* Section-specific tweaks if needed */
+
+.memes__card .card__img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.header__drawer-nav { display: grid; gap: var(--space-3); }
+.header__drawer-link { padding: 8px 6px; border-radius: var(--radius-xs); }
+.header__drawer-link:hover { background: rgba(0,0,0,0.06); }
+
+/* Meme Factory layout */
+.factory { padding: var(--space-6) 0; }
+.factory__panel { display: grid; grid-template-columns: 1fr 320px; gap: var(--space-6);}
+@media (max-width: 992px) {
+  .factory__panel { grid-template-columns: 1fr; }
+}
+
+.factory__left { display: flex; flex-direction: column; gap: var(--space-4); }
+.factory__uploader { display: flex; align-items: center; gap: var(--space-3); }
+.factory__hint { opacity: 0.7; font-size: var(--text-sm); }
+
+.factory__canvas { display: block; max-width: 100%; }
+
+.factory__toolbar { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+.factory__right { max-height: 70vh; overflow: auto; padding: var(--space-2) 0; }
+.section-title { font-size: var(--text-xl); margin-bottom: var(--space-3); }
+
