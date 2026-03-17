@@ -56,7 +56,7 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia';
 import { useAppStore } from '@/store/app';
-import { DollarCircleOutlined, TwitterOutlined } from '@ant-design/icons-vue';
+import { TwitterOutlined } from '@ant-design/icons-vue';
 import { PlayCircleOutlined } from '@ant-design/icons-vue';
 
 const { memes, socialLinks: links } = storeToRefs(useAppStore());
